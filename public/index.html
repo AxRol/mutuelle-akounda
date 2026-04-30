@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutuelle Akounda de Sakiaré</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sun:#F5A623; --amber:#E8841A; --earth:#C4640A;
+      --bark:#6B3410; --soil:#3D1A06; --cream:#FDF3E3;
+      --light:#FFF8EE; --shadow:rgba(61,26,6,0.15);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Nunito',sans-serif;background:var(--light);color:var(--soil);overflow-x:hidden}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(253,243,227,0.97);backdrop-filter:blur(10px);border-bottom:2px solid var(--sun);display:flex;align-items:center;justify-content:space-between;padding:.6rem 2.5rem;box-shadow:0 2px 20px var(--shadow)}
+    .nav-brand{display:flex;align-items:center;gap:.8rem}
+    .nav-logo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--sun)}
+    .nav-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--bark);line-height:1.2}
+    .nav-title span{display:block;font-size:.72rem;font-weight:400;color:var(--amber);letter-spacing:1px}
+    .nav-links{display:flex;gap:.2rem;list-style:none}
+    .nav-links a{text-decoration:none;color:var(--bark);font-weight:600;font-size:.85rem;padding:.45rem .85rem;border-radius:6px;transition:all .2s;cursor:pointer;white-space:nowrap}
+    .nav-links a:hover,.nav-links a.active{background:var(--sun);color:#fff}
+    .nav-cta{background:var(--earth)!important;color:#fff!important;border-radius:30px!important;padding:.45rem 1.2rem!important}
+    .nav-cta:hover{background:var(--bark)!important}
+    .hamburger{display:none;cursor:pointer;flex-direction:column;gap:5px}
+    .hamburger span{display:block;width:26px;height:2.5px;background:var(--bark);border-radius:2px;transition:.3s}
+
+    section{scroll-margin-top:72px}
+    #qui-sommes-nous,#nos-services,#actualites,#phototheque,#nous-contacter{padding-top:5rem}
+
+    /* HERO */
+    #accueil{min-height:100vh;background:linear-gradient(145deg,#3D1A06 0%,#6B3410 30%,#C4640A 65%,#F5A623 100%);position:relative;overflow:hidden;display:flex;align-items:center;flex-direction:column}
+    .hero-pattern{position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:20px 20px}
+    .hero-circle{position:absolute;right:-120px;top:50%;transform:translateY(-50%);width:650px;height:650px;background:radial-gradient(circle,rgba(245,166,35,.25) 0%,transparent 70%);border-radius:50%}
+    .hero-content{position:relative;z-index:2;max-width:1200px;width:100%;margin:0 auto;padding:8rem 3rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+    .hero-text{color:#fff}
+    .hero-badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:var(--sun);font-size:.78rem;letter-spacing:2px;text-transform:uppercase;padding:.4rem 1rem;border-radius:30px;margin-bottom:1.5rem}
+    .hero-text h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;line-height:1.15;margin-bottom:.8rem}
+    .hero-text .tagline{color:var(--sun);font-size:1rem;letter-spacing:3px;margin-bottom:1.5rem;font-weight:600}
+    .hero-text p{font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,.85);margin-bottom:2.5rem;max-width:480px}
+    .hero-btn{display:inline-block;background:var(--sun);color:var(--soil);font-weight:700;padding:1rem 2.2rem;border-radius:50px;text-decoration:none;font-size:1rem;box-shadow:0 6px 25px rgba(245,166,35,.45);transition:all .3s;cursor:pointer;border:none;font-family:'Nunito',sans-serif}
+    .hero-btn:hover{background:#fff;transform:translateY(-2px)}
+    .hero-logo-wrap{display:flex;align-items:center;justify-content:center}
+    .hero-logo-wrap img{width:320px;max-width:90%;filter:drop-shadow(0 20px 60px rgba(0,0,0,.5));animation:float 5s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    .stats-bar{position:relative;z-index:2;width:100%;background:var(--bark);display:grid;grid-template-columns:repeat(4,1fr);padding:1.8rem 3rem}
+    .stat-item{text-align:center;color:#fff;border-right:1px solid rgba(255,255,255,.15)}
+    .stat-item:last-child{border-right:none}
+    .stat-val{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:var(--sun);line-height:1}
+    .stat-label{font-size:.82rem;color:rgba(255,255,255,.7);margin-top:.3rem}
+
+    /* COMMUN SECTIONS */
+    .section-container{max-width:1200px;margin:0 auto;padding:0 3rem}
+    .section-header{text-align:center;margin-bottom:3.5rem}
+    .section-badge{display:inline-block;color:var(--earth);font-size:.78rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:.5rem}
+    .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);color:var(--bark);font-weight:700}
+    .section-line{width:60px;height:3px;background:linear-gradient(90deg,var(--sun),var(--amber));margin:1rem auto 0;border-radius:2px}
+
+    /* QUI SOMMES-NOUS */
+    .qui-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+    .qui-text p{font-size:1.05rem;line-height:1.9;color:#5a3a1a;margin-bottom:1.5rem}
+    .vision-mission{display:grid;gap:1rem;margin-top:1.5rem}
+    .vm-card{background:linear-gradient(135deg,var(--cream),var(--light));border-left:4px solid var(--sun);padding:1.2rem 1.5rem;border-radius:0 10px 10px 0}
+    .vm-card h4{color:var(--earth);font-size:.78rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:.5rem}
+    .vm-card p{font-size:.95rem;line-height:1.6;color:var(--bark);margin:0}
+    .valeurs-wrap{margin-top:1rem}
+    .valeurs-wrap h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--bark);margin-bottom:1.2rem}
+    .valeur-tag{display:inline-block;background:var(--sun);color:#fff;font-size:.85rem;font-weight:700;padding:.4rem 1.1rem;border-radius:30px;margin:.3rem;letter-spacing:.5px}
+    .equipe-section{margin-top:3rem}
+    .equipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.5rem;margin-top:1.5rem}
+    .equipe-card{background:#fff;border-radius:16px;text-align:center;padding:2rem 1rem;box-shadow:0 4px 20px var(--shadow);border:1px solid rgba(245,166,35,.2);transition:transform .25s,box-shadow .25s}
+    .equipe-card:hover{transform:translateY(-5px);box-shadow:0 10px 35px rgba(196,100,10,.2)}
+    .equipe-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--sun),var(--earth));margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;font-weight:700;font-family:'Cormorant Garamond',serif;overflow:hidden}
+    .equipe-avatar img{width:100%;height:100%;object-fit:cover}
+    .equipe-nom{font-weight:700;font-size:1rem;color:var(--bark)}
+    .equipe-poste{font-size:.85rem;color:var(--amber);margin-top:.2rem}
+
+    /* SERVICES */
+    #nos-services{padding-bottom:5rem;background:var(--cream)}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+    .service-card{background:#fff;border-radius:16px;padding:2rem;position:relative;overflow:hidden;box-shadow:0 4px 15px var(--shadow);border:1px solid rgba(245,166,35,.15);transition:all .3s}
+    .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--sun),var(--earth));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+    .service-card:hover::before{transform:scaleX(1)}
+    .service-card:hover{transform:translateY(-4px);box-shadow:0 12px 35px rgba(196,100,10,.18)}
+    .service-icon{font-size:2.5rem;margin-bottom:1rem}
+    .service-card h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--bark);margin-bottom:.8rem}
+    .service-card p{font-size:.95rem;line-height:1.7;color:#6a4020}
+
+    /* ===== ACTUALITES ===== */
+    #actualites{padding-bottom:5rem;background:var(--light)}
+    .actu-filters{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem}
+    .actu-filter-btn{padding:.4rem 1.1rem;border:2px solid rgba(196,100,10,.25);border-radius:30px;font-size:.82rem;font-weight:700;cursor:pointer;background:#fff;color:var(--bark);transition:all .2s;font-family:'Nunito',sans-serif}
+    .actu-filter-btn.active,.actu-filter-btn:hover{background:var(--sun);color:#fff;border-color:var(--sun)}
+    .actu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.8rem}
+    .actu-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px var(--shadow);transition:transform .25s,box-shadow .25s;cursor:pointer}
+    .actu-card:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(196,100,10,.2)}
+    .actu-img-wrap{height:200px;overflow:hidden;position:relative;background:linear-gradient(135deg,var(--bark),var(--earth))}
+    .actu-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+    .actu-card:hover .actu-img-wrap img{transform:scale(1.05)}
+    .actu-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+    .actu-cat-tag{position:absolute;top:.8rem;left:.8rem;background:var(--sun);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:1px;padding:.25rem .7rem;border-radius:20px;text-transform:uppercase}
+    .actu-body{padding:1.5rem}
+    .actu-meta{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem}
+    .actu-date{font-size:.78rem;color:var(--amber);font-weight:700;letter-spacing:.5px}
+    .actu-body h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--bark);margin-bottom:.6rem;line-height:1.4}
+    .actu-body p{font-size:.9rem;color:#7a5030;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .actu-read-more{display:inline-block;margin-top:.8rem;color:var(--earth);font-size:.85rem;font-weight:700;text-decoration:none}
+
+    /* ===== PHOTOTHEQUE ===== */
+    #phototheque{padding-bottom:5rem;background:var(--cream)}
+    .photo-filters{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem}
+    .photo-filter-btn{padding:.4rem 1.1rem;border:2px solid rgba(196,100,10,.25);border-radius:30px;font-size:.82rem;font-weight:700;cursor:pointer;background:#fff;color:var(--bark);transition:all .2s;font-family:'Nunito',sans-serif}
+    .photo-filter-btn.active,.photo-filter-btn:hover{background:var(--amber);color:#fff;border-color:var(--amber)}
+    .photo-grid{columns:3 280px;gap:1rem}
+    .photo-item{break-inside:avoid;margin-bottom:1rem;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;box-shadow:0 3px 12px var(--shadow);transition:transform .25s,box-shadow .25s}
+    .photo-item:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(196,100,10,.25)}
+    .photo-item img{width:100%;display:block;transition:transform .4s}
+    .photo-item:hover img{transform:scale(1.04)}
+    .photo-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(61,26,6,.85) 0%,transparent 55%);opacity:0;transition:opacity .3s;display:flex;flex-direction:column;justify-content:flex-end;padding:1.1rem}
+    .photo-item:hover .photo-overlay{opacity:1}
+    .photo-overlay-title{color:#fff;font-weight:700;font-size:.95rem;line-height:1.3}
+    .photo-overlay-cat{color:var(--sun);font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:.3rem}
+    .photo-empty{text-align:center;padding:4rem 2rem;color:#a07050;grid-column:1/-1}
+    .photo-empty .icon{font-size:3rem;margin-bottom:1rem}
+
+    /* LIGHTBOX */
+    .lightbox{display:none;position:fixed;inset:0;background:rgba(10,4,0,.92);z-index:1000;align-items:center;justify-content:center;padding:1.5rem}
+    .lightbox.open{display:flex}
+    .lb-inner{position:relative;max-width:900px;width:100%;max-height:90vh}
+    .lb-img{width:100%;max-height:80vh;object-fit:contain;border-radius:12px;display:block}
+    .lb-caption{color:#fff;text-align:center;margin-top:1rem}
+    .lb-caption strong{display:block;font-size:1.1rem;margin-bottom:.3rem}
+    .lb-caption span{font-size:.85rem;color:rgba(255,255,255,.6)}
+    .lb-close{position:absolute;top:-2.5rem;right:0;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;line-height:1;opacity:.8;transition:opacity .2s}
+    .lb-close:hover{opacity:1}
+    .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border:none;color:#fff;width:46px;height:46px;border-radius:50%;font-size:1.4rem;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center}
+    .lb-nav:hover{background:rgba(245,166,35,.5)}
+    .lb-prev{left:-58px}
+    .lb-next{right:-58px}
+
+    /* CONTACT */
+    #nous-contacter{padding-bottom:5rem}
+    .contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem}
+    .contact-info h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--bark);margin-bottom:2rem}
+    .contact-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+    .contact-icon{width:46px;height:46px;flex-shrink:0;border-radius:12px;background:linear-gradient(135deg,var(--sun),var(--earth));display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+    .contact-item-text strong{display:block;font-size:.78rem;color:var(--amber);letter-spacing:1px;text-transform:uppercase}
+    .contact-item-text span{color:var(--bark);font-size:.95rem}
+    .contact-form-wrap{background:var(--cream);border-radius:20px;padding:2.5rem;border:1px solid rgba(245,166,35,.2)}
+    .contact-form-wrap h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--bark);margin-bottom:1.5rem}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+    .form-group{margin-bottom:1rem}
+    .form-group label{display:block;font-size:.85rem;font-weight:700;color:var(--bark);margin-bottom:.4rem}
+    .form-group input,.form-group textarea,.form-group select{width:100%;padding:.8rem 1rem;border:1.5px solid rgba(196,100,10,.25);border-radius:10px;background:#fff;color:var(--soil);font-family:'Nunito',sans-serif;font-size:.95rem;outline:none;transition:border-color .2s}
+    .form-group input:focus,.form-group textarea:focus{border-color:var(--sun)}
+    .form-group textarea{height:110px;resize:vertical}
+    .form-submit{width:100%;background:linear-gradient(135deg,var(--amber),var(--earth));color:#fff;border:none;padding:1rem;border-radius:50px;font-size:1rem;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;transition:all .3s}
+    .form-submit:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(196,100,10,.4)}
+
+    /* FOOTER */
+    footer{background:var(--soil);color:rgba(255,255,255,.75);text-align:center;padding:2.5rem 1rem}
+    footer .f-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--sun);font-weight:700;margin-bottom:.5rem}
+    footer .f-tagline{font-size:.78rem;letter-spacing:2px;color:var(--amber);margin-bottom:1rem}
+    footer p{font-size:.78rem}
+
+    /* RESPONSIVE */
+    @media(max-width:1100px){.lb-prev{left:-46px}.lb-next{right:-46px}}
+    @media(max-width:900px){
+      nav{padding:.6rem 1.2rem}
+      .nav-links{display:none;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:var(--cream);padding:1rem;border-bottom:2px solid var(--sun);z-index:99}
+      .nav-links.open{display:flex}
+      .hamburger{display:flex}
+      .hero-content{grid-template-columns:1fr;padding:7rem 1.5rem 2rem}
+      .hero-logo-wrap{display:none}
+      .stats-bar{grid-template-columns:repeat(2,1fr)}
+      .qui-grid{grid-template-columns:1fr}
+      .section-container{padding:0 1.5rem}
+      .contact-grid{grid-template-columns:1fr}
+      .form-row{grid-template-columns:1fr}
+      .photo-grid{columns:2 160px}
+      .lb-prev,.lb-nav{display:none}
+      .lb-next{display:none}
+      .actu-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-brand">
+    <img class="nav-logo" src="logo.jpg" alt="Logo Mutuelle Akounda" onerror="this.style.display='none'">
+    <div class="nav-title">Mutuelle Akounda<span>de Sakiaré</span></div>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#accueil"         class="active" data-section="accueil">Accueil</a></li>
+    <li><a href="#qui-sommes-nous"              data-section="qui-sommes-nous">Qui sommes-nous</a></li>
+    <li><a href="#nos-services"                data-section="nos-services">Services</a></li>
+    <li><a href="#actualites"                  data-section="actualites">Actualités</a></li>
+    <li><a href="#phototheque"                 data-section="phototheque">Photothèque</a></li>
+    <li><a href="#nous-contacter" class="nav-cta" data-section="nous-contacter">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ACCUEIL -->
+<section id="accueil">
+  <div class="hero-pattern"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <span class="hero-badge">🏡 Village de Sakiaré, Côte d'Ivoire</span>
+      <h1 id="hero-titre">Mutuelle Akounda de Sakiaré</h1>
+      <p class="tagline" id="hero-tagline">Solidarité · Réflexion · Développement</p>
+      <p id="hero-desc">Ensemble, nous bâtissons un avenir meilleur pour notre village.</p>
+      <button class="hero-btn" id="hero-btn" onclick="document.getElementById('nous-contacter').scrollIntoView({behavior:'smooth'})">Rejoindre la mutuelle</button>
+    </div>
+    <div class="hero-logo-wrap"><img src="logo.jpg" alt="Mutuelle Akounda de Sakiaré"/></div>
+  </div>
+  <div class="stats-bar" id="stats-bar"></div>
+</section>
+
+<!-- QUI SOMMES-NOUS -->
+<section id="qui-sommes-nous">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-badge">Notre histoire</div>
+      <h2 class="section-title">Qui Sommes-Nous ?</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="qui-grid">
+      <div class="qui-text">
+        <p id="apropos-texte">Chargement...</p>
+        <div class="vision-mission">
+          <div class="vm-card"><h4>🎯 Notre Vision</h4><p id="apropos-vision">—</p></div>
+          <div class="vm-card"><h4>🚀 Notre Mission</h4><p id="apropos-mission">—</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="valeurs-wrap">
+          <h3>Nos Valeurs</h3>
+          <div id="valeurs-tags"></div>
+        </div>
+        <div class="equipe-section">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--bark);margin-bottom:1rem">Notre Équipe</h3>
+          <div class="equipe-grid" id="equipe-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOS SERVICES -->
+<section id="nos-services">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-badge">Ce que nous faisons</div>
+      <h2 class="section-title">Nos Services</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="services-grid" id="services-grid"></div>
+  </div>
+</section>
+
+<!-- ACTUALITES -->
+<section id="actualites">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-badge">Vie de la mutuelle</div>
+      <h2 class="section-title">Actualités</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="actu-filters" id="actu-filters"></div>
+    <div class="actu-grid" id="actu-grid"></div>
+  </div>
+</section>
+
+<!-- PHOTOTHEQUE -->
+<section id="phototheque">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-badge">Nos souvenirs</div>
+      <h2 class="section-title">Photothèque</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="photo-filters" id="photo-filters"></div>
+    <div class="photo-grid" id="photo-grid"></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lb-inner">
+    <button class="lb-close" onclick="closeLightbox()">✕</button>
+    <button class="lb-nav lb-prev" onclick="lbNav(-1)">‹</button>
+    <button class="lb-nav lb-next" onclick="lbNav(1)">›</button>
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <div class="lb-caption"><strong id="lb-title"></strong><span id="lb-cat"></span></div>
+  </div>
+</div>
+
+<!-- NOUS CONTACTER -->
+<section id="nous-contacter">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-badge">Échangeons</div>
+      <h2 class="section-title">Nous Contacter</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Rejoindre notre communauté</h3>
+        <div id="contact-info-block"></div>
+      </div>
+      <div class="contact-form-wrap">
+        <h3>Envoyez-nous un message</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Prénom</label><input type="text" placeholder="Votre prénom"/></div>
+          <div class="form-group"><label>Nom</label><input type="text" placeholder="Votre nom"/></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="votre@email.com"/></div>
+        <div class="form-group"><label>Objet</label>
+          <select><option>Adhésion à la mutuelle</option><option>Demande d'information</option><option>Signalement</option><option>Autre</option></select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Votre message..."></textarea></div>
+        <button class="form-submit" onclick="this.textContent='✅ Message envoyé !';setTimeout(()=>this.textContent='Envoyer le message',3000)">Envoyer le message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">Mutuelle Akounda de Sakiaré</div>
+  <div class="f-tagline">SOLIDARITÉ · RÉFLEXION · DÉVELOPPEMENT</div>
+  <p>© 2025 — Tous droits réservés · Sakiaré, Côte d'Ivoire</p>
+</footer>
+
+<script>
+// ===== NAV =====
+document.querySelectorAll('.nav-links a[data-section]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.getElementById(this.dataset.section);
+    if (target) target.scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a[data-section]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting)
+      navLinks.forEach(a => a.classList.toggle('active', a.dataset.section === entry.target.id));
+  });
+}, {rootMargin:'-50% 0px -40% 0px',threshold:0});
+sections.forEach(s => observer.observe(s));
+
+// ===== ACTUALITES =====
+let allActus = [];
+let currentActuCat = 'Tous';
+
+function renderActus(list) {
+  const grid = document.getElementById('actu-grid');
+  if (!list.length) { grid.innerHTML='<div class="photo-empty"><div class="icon">📰</div><p>Aucune actualité disponible.</p></div>'; return; }
+  grid.innerHTML = list.map(a => `
+    <div class="actu-card">
+      <div class="actu-img-wrap">
+        ${a.image ? `<img src="${a.image}" alt="${a.titre}" loading="lazy">` : `<div class="actu-img-placeholder">📰</div>`}
+        ${a.categorie ? `<span class="actu-cat-tag">${a.categorie}</span>` : ''}
+      </div>
+      <div class="actu-body">
+        <div class="actu-meta"><span class="actu-date">📅 ${a.date}</span></div>
+        <h3>${a.titre}</h3>
+        <p>${a.texte}</p>
+      </div>
+    </div>`).join('');
+}
+
+function buildActuFilters(actus) {
+  const cats = ['Tous', ...new Set(actus.map(a => a.categorie).filter(Boolean))];
+  const wrap = document.getElementById('actu-filters');
+  wrap.innerHTML = cats.map(c =>
+    `<button class="actu-filter-btn ${c==='Tous'?'active':''}" onclick="filterActu('${c}',this)">${c}</button>`
+  ).join('');
+}
+
+function filterActu(cat, btn) {
+  document.querySelectorAll('.actu-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentActuCat = cat;
+  const filtered = cat === 'Tous' ? allActus : allActus.filter(a => a.categorie === cat);
+  renderActus(filtered);
+}
+
+// ===== PHOTOTHEQUE + LIGHTBOX =====
+let allPhotos = [];
+let lbIndex = 0;
+let lbPhotos = [];
+
+function renderPhotos(list) {
+  const grid = document.getElementById('photo-grid');
+  lbPhotos = list;
+  if (!list.length) {
+    grid.innerHTML = '<div class="photo-empty"><div class="icon">🖼️</div><p>Aucune photo disponible pour le moment.</p></div>';
+    return;
+  }
+  grid.innerHTML = list.map((p, i) => `
+    <div class="photo-item" onclick="openLightbox(${i})">
+      <img src="${p.imageUrl}" alt="${p.titre}" loading="lazy">
+      <div class="photo-overlay">
+        ${p.categorie ? `<div class="photo-overlay-cat">${p.categorie}</div>` : ''}
+        <div class="photo-overlay-title">${p.titre}</div>
+      </div>
+    </div>`).join('');
+}
+
+function buildPhotoFilters(photos) {
+  const cats = ['Tous', ...new Set(photos.map(p => p.categorie).filter(Boolean))];
+  const wrap = document.getElementById('photo-filters');
+  wrap.innerHTML = cats.map(c =>
+    `<button class="photo-filter-btn ${c==='Tous'?'active':''}" onclick="filterPhoto('${c}',this)">${c}</button>`
+  ).join('');
+}
+
+function filterPhoto(cat, btn) {
+  document.querySelectorAll('.photo-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = cat === 'Tous' ? allPhotos : allPhotos.filter(p => p.categorie === cat);
+  renderPhotos(filtered);
+}
+
+function openLightbox(index) {
+  lbIndex = index;
+  const p = lbPhotos[index];
+  document.getElementById('lb-img').src = p.imageUrl || p.image;
+  document.getElementById('lb-title').textContent = p.titre;
+  document.getElementById('lb-cat').textContent = p.categorie || '';
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function lbNav(dir) {
+  lbIndex = (lbIndex + dir + lbPhotos.length) % lbPhotos.length;
+  openLightbox(lbIndex);
+}
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this || e.target.classList.contains('lb-inner')) closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') lbNav(-1);
+  if (e.key === 'ArrowRight') lbNav(1);
+});
+
+// ===== LOAD DATA =====
+async function loadContent() {
+  try {
+    const res = await fetch('/api/content');
+    const d = await res.json();
+
+    document.getElementById('hero-titre').textContent   = d.hero.titre;
+    document.getElementById('hero-tagline').textContent = d.hero.sousTitre;
+    document.getElementById('hero-desc').textContent    = d.hero.description;
+    document.getElementById('hero-btn').textContent     = d.hero.bouton;
+
+    document.getElementById('stats-bar').innerHTML = d.stats.map(s =>
+      `<div class="stat-item"><div class="stat-val">${s.valeur}</div><div class="stat-label">${s.label}</div></div>`
+    ).join('');
+
+    document.getElementById('apropos-texte').textContent   = d.apropos.texte;
+    document.getElementById('apropos-vision').textContent  = d.apropos.vision;
+    document.getElementById('apropos-mission').textContent = d.apropos.mission;
+    document.getElementById('valeurs-tags').innerHTML = d.apropos.valeurs.map(v =>
+      `<span class="valeur-tag">${v}</span>`).join('');
+
+    document.getElementById('equipe-grid').innerHTML = d.equipe.map(m => {
+      const initials = m.nom.split(' ').map(n=>n[0]).join('').substring(0,2);
+      return `<div class="equipe-card">
+        <div class="equipe-avatar">${m.photo ? `<img src="${m.photo}" alt="${m.nom}">` : initials}</div>
+        <div class="equipe-nom">${m.nom}</div>
+        <div class="equipe-poste">${m.poste}</div>
+      </div>`;
+    }).join('');
+
+    document.getElementById('services-grid').innerHTML = d.services.map(s =>
+      `<div class="service-card"><div class="service-icon">${s.icone}</div><h3>${s.titre}</h3><p>${s.description}</p></div>`
+    ).join('');
+
+    allActus = d.actualites || [];
+    buildActuFilters(allActus);
+    renderActus(allActus);
+
+    // Photos stored in separate collection — fetch independently
+    const photosRes = await fetch('/api/photos');
+    allPhotos = await photosRes.json();
+    buildPhotoFilters(allPhotos);
+    renderPhotos(allPhotos);
+
+    const c = d.contact;
+    document.getElementById('contact-info-block').innerHTML = `
+      <div class="contact-item"><div class="contact-icon">📞</div><div class="contact-item-text"><strong>Téléphone</strong><span>${c.telephone}</span></div></div>
+      <div class="contact-item"><div class="contact-icon">📧</div><div class="contact-item-text"><strong>Email</strong><span>${c.email}</span></div></div>
+      <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-item-text"><strong>Adresse</strong><span>${c.adresse}</span></div></div>
+      <div class="contact-item"><div class="contact-icon">💬</div><div class="contact-item-text"><strong>WhatsApp</strong><span>${c.whatsapp}</span></div></div>`;
+  } catch(e) { console.error('Erreur chargement:', e); }
+}
+loadContent();
+</script>
+</body>
+</html>

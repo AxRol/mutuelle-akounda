@@ -1,0 +1,82 @@
+{
+  "hero": {
+    "titre": "Mutuelle Akounda de Sakiaré",
+    "sousTitre": "Solidarité · Réflexion · Développement",
+    "description": "Ensemble, nous bâtissons un avenir meilleur pour notre village. La Mutuelle Akounda rassemble les fils et filles de Sakiaré autour des valeurs d'entraide et de progrès collectif.",
+    "bouton": "Rejoindre la mutuelle"
+  },
+  "stats": [
+    { "valeur": "120+", "label": "Membres actifs" },
+    { "valeur": "2015", "label": "Année de fondation" },
+    { "valeur": "35+", "label": "Projets réalisés" },
+    { "valeur": "100%", "label": "Solidarité" }
+  ],
+  "apropos": {
+    "titre": "Qui Sommes-Nous ?",
+    "texte": "La Mutuelle Akounda de Sakiaré est une organisation communautaire fondée par les ressortissants du village de Sakiaré. Notre mission est de promouvoir le développement local, soutenir les membres dans les moments difficiles, et investir dans l'avenir de notre communauté.",
+    "vision": "Faire de Sakiaré un village modèle de développement solidaire en Afrique.",
+    "mission": "Mobiliser les ressources humaines et financières de nos membres pour le bien-être collectif du village.",
+    "valeurs": ["Solidarité", "Transparence", "Engagement", "Développement durable"]
+  },
+  "equipe": [
+    { "nom": "Jean-Baptiste KOUA", "poste": "Président", "photo": "" },
+    { "nom": "Marie AKOUNDA", "poste": "Secrétaire Générale", "photo": "" },
+    { "nom": "Paul SAKIARÉ", "poste": "Trésorier", "photo": "" }
+  ],
+  "services": [
+    {
+      "icone": "🤝",
+      "titre": "Entraide & Solidarité",
+      "description": "Soutien financier aux membres lors des événements familiaux (funérailles, maladies, naissances). La mutuelle est là dans les bons comme dans les mauvais moments."
+    },
+    {
+      "icone": "🏫",
+      "titre": "Éducation",
+      "description": "Bourses scolaires pour les enfants du village, financement de matériaux scolaires et soutien aux familles pour scolariser leurs enfants."
+    },
+    {
+      "icone": "🏗️",
+      "titre": "Infrastructures",
+      "description": "Financement et supervision de projets d'infrastructure : puits, routes, bâtiments communautaires pour améliorer les conditions de vie à Sakiaré."
+    },
+    {
+      "icone": "🌱",
+      "titre": "Agriculture & Développement",
+      "description": "Appui aux projets agricoles, formation des paysans, et financement de matériel agricole pour développer l'économie locale."
+    },
+    {
+      "icone": "🏥",
+      "titre": "Santé Communautaire",
+      "description": "Participation aux frais médicaux des membres démunis, organisation de campagnes de santé et de sensibilisation dans le village."
+    },
+    {
+      "icone": "💰",
+      "titre": "Micro-Finance",
+      "description": "Accès à des prêts solidaires à taux préférentiels pour les membres souhaitant lancer ou développer une activité génératrice de revenus."
+    }
+  ],
+  "contact": {
+    "telephone": "+225 XX XX XX XX",
+    "email": "contact@mutuelle-akounda.org",
+    "adresse": "Village de Sakiaré, Côte d'Ivoire",
+    "whatsapp": "+225 XX XX XX XX",
+    "reseaux": {
+      "facebook": "#",
+      "twitter": "#"
+    }
+  },
+  "actualites": [
+    {
+      "titre": "Assemblée Générale Annuelle 2025",
+      "date": "15 Mars 2025",
+      "texte": "La prochaine assemblée générale se tiendra à Sakiaré. Tous les membres sont invités à participer.",
+      "image": ""
+    },
+    {
+      "titre": "Construction du puits communautaire",
+      "date": "10 Janvier 2025",
+      "texte": "Les travaux du nouveau puits au centre du village ont démarré grâce aux cotisations des membres.",
+      "image": ""
+    }
+  ]
+}
